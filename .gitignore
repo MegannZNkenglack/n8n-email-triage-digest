@@ -1,0 +1,12 @@
+# Secrets
+.env
+
+# Volume backups (contain encrypted credentials and email history)
+backups/
+*.tar.gz
+
+# Exported workflows with pinned data can contain real email text
+*.local.json
+
+# Never commit real test results that quote your own mail
+*.private.md

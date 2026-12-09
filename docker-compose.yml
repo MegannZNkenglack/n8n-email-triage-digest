@@ -1,0 +1,19 @@
+# n8n for the email triage + daily digest project.
+# Run from Ubuntu (WSL):  cd <this folder> && docker compose up -d
+
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:${N8N_VERSION:-latest}
+    container_name: n8n
+    restart: unless-stopped
+    # 127.0.0.1 only: n8n is reachable from this computer, never from your Wi-Fi network.
+    ports:
+      - "127.0.0.1:5678:5678"
+    env_file: .env
+    volumes:
+      # Named volume: workflows, encrypted credentials and execution history live here.
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
+    name: email-digest_n8n_data
